@@ -1,0 +1,331 @@
+<!--
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║  TCM-PRAXIS ISA — ADHS-COACHING PAGE  (Weebly Custom HTML Element)  ║
+  ║  Paste this ENTIRE block into Weebly > Add Element > Custom HTML     ║
+  ║  Page: /adhs-coaching.html                                           ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+-->
+
+<style>
+  /* ── Design tokens ─────────────────────────────────── */
+  :root{
+    --jade:   #3d7a6a;
+    --jade-l: #5aab93;
+    --gold:   #c8965a;
+    --ink:    #1a2a24;
+    --parch:  #faf7f2;
+    --warm:   #f3ede3;
+    --mist:   #e8f0ed;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,.08);
+  }
+
+  /* ── Reset scoped ───────────────────────────────────── */
+  .isa-adhs *{box-sizing:border-box;margin:0;padding:0}
+  .isa-adhs{font-family:'Lora',Georgia,serif;color:var(--ink);background:var(--parch);line-height:1.7}
+
+  /* ── Hero ───────────────────────────────────────────── */
+  .isa-hero{
+    background: linear-gradient(135deg,var(--jade) 0%,#2d5c4f 60%,#1a3d33 100%);
+    color:#fff;padding:80px 24px 100px;text-align:center;position:relative;overflow:hidden;
+  }
+  .isa-hero::before{
+    content:'';position:absolute;inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity:.5;
+  }
+  .isa-hero-badge{display:inline-block;background:var(--gold);color:#fff;font-size:.75rem;font-family:sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 18px;border-radius:40px;margin-bottom:24px}
+  .isa-hero h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:700;margin-bottom:16px;line-height:1.2}
+  .isa-hero p{font-size:1.15rem;max-width:620px;margin:0 auto 32px;opacity:.9}
+  .isa-cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .isa-btn{display:inline-block;padding:14px 32px;border-radius:50px;font-family:sans-serif;font-weight:700;font-size:.95rem;text-decoration:none;transition:.25s}
+  .isa-btn-gold{background:var(--gold);color:#fff}
+  .isa-btn-outline{border:2px solid rgba(255,255,255,.6);color:#fff}
+  .isa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+
+  /* ── Section shell ──────────────────────────────────── */
+  .isa-section{max-width:860px;margin:0 auto;padding:64px 24px}
+  .isa-section-wide{max-width:1080px;margin:0 auto;padding:64px 24px}
+  .isa-label{font-family:sans-serif;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--jade);font-weight:700;margin-bottom:12px}
+  .isa-h2{font-size:clamp(1.5rem,3.5vw,2.2rem);color:var(--ink);margin-bottom:20px;line-height:1.25}
+  .isa-lead{font-size:1.1rem;color:#3a4a44;margin-bottom:32px}
+
+  /* ── What is ADHS strip ─────────────────────────────── */
+  .isa-what{background:var(--warm)}
+  .isa-grid2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  @media(max-width:680px){.isa-grid2{grid-template-columns:1fr}}
+  .isa-stat-row{display:flex;flex-wrap:wrap;gap:24px;margin-top:32px}
+  .isa-stat{flex:1;min-width:140px;background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);text-align:center}
+  .isa-stat strong{display:block;font-size:2.2rem;color:var(--jade);font-family:sans-serif;font-weight:800}
+  .isa-stat span{font-size:.85rem;color:#5a6b64}
+
+  /* ── Symptoms chips ─────────────────────────────────── */
+  .isa-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .isa-chip{background:var(--mist);color:var(--jade);border-radius:50px;padding:7px 18px;font-size:.88rem;font-family:sans-serif;font-weight:600}
+
+  /* ── Process steps ──────────────────────────────────── */
+  .isa-steps-bg{background:var(--jade);color:#fff}
+  .isa-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;margin-top:40px}
+  .isa-step{text-align:center}
+  .isa-step-num{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.4rem;font-family:sans-serif;font-weight:800;color:var(--gold)}
+  .isa-step h3{font-size:1.05rem;margin-bottom:8px}
+  .isa-step p{font-size:.9rem;opacity:.85}
+
+  /* ── FAQ accordion ──────────────────────────────────── */
+  .isa-faq-list{margin-top:32px}
+  .isa-faq-item{border-bottom:1px solid #d9e8e2;padding:20px 0}
+  .isa-faq-q{font-family:sans-serif;font-weight:700;font-size:1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+  .isa-faq-q::after{content:'+';font-size:1.5rem;color:var(--jade);transition:.25s}
+  .isa-faq-item.open .isa-faq-q::after{content:'−'}
+  .isa-faq-a{display:none;margin-top:12px;font-size:.95rem;color:#3a4a44;line-height:1.7}
+  .isa-faq-item.open .isa-faq-a{display:block}
+
+  /* ── USP cards ──────────────────────────────────────── */
+  .isa-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:36px}
+  .isa-card{background:#fff;border-radius:var(--radius);padding:32px 24px;box-shadow:var(--shadow);border-top:4px solid var(--jade)}
+  .isa-card-icon{font-size:2rem;margin-bottom:12px}
+  .isa-card h3{font-size:1.05rem;margin-bottom:8px;color:var(--ink)}
+  .isa-card p{font-size:.9rem;color:#5a6b64}
+
+  /* ── Testimonial ────────────────────────────────────── */
+  .isa-testimonial{background:var(--warm);border-left:5px solid var(--gold);padding:32px;border-radius:0 var(--radius) var(--radius) 0;font-style:italic;font-size:1.05rem;margin:40px 0}
+  .isa-testimonial cite{display:block;margin-top:16px;font-style:normal;font-family:sans-serif;font-size:.85rem;font-weight:700;color:var(--jade)}
+
+  /* ── City links ─────────────────────────────────────── */
+  .isa-city-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .isa-city-link{background:var(--mist);color:var(--jade);padding:8px 18px;border-radius:50px;font-size:.88rem;font-family:sans-serif;font-weight:600;text-decoration:none;border:1px solid #c2dcd5;transition:.2s}
+  .isa-city-link:hover{background:var(--jade);color:#fff}
+
+  /* ── Booking box ────────────────────────────────────── */
+  .isa-booking{background:var(--jade);border-radius:20px;color:#fff;text-align:center;padding:56px 32px;margin-top:64px}
+  .isa-booking h2{font-size:1.8rem;margin-bottom:12px}
+  .isa-booking p{opacity:.88;max-width:500px;margin:0 auto 32px}
+  .isa-booking-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+</style>
+
+<!-- Google Font for this page -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<div class="isa-adhs">
+
+  <!-- HERO -->
+  <section class="isa-hero" aria-labelledby="hero-h1">
+    <div class="isa-hero-badge">Neu · ADHS Coaching</div>
+    <h1 id="hero-h1">ADHS Coaching Zürich<br>für Erwachsene</h1>
+    <p>Ganzheitliches Coaching mit TCM, Akupunktur und bewährten Strategien –<br>für mehr Fokus, Klarheit und Lebensqualität im Kanton Zürich.</p>
+    <div class="isa-cta-row">
+      <a href="https://www.tcm-praxis-isa.ch/kontakt--infos.html" class="isa-btn isa-btn-gold">Kostenloses Erstgespräch</a>
+      <a href="tel:+41767580053" class="isa-btn isa-btn-outline">☎ +41 76 758 00 53</a>
+    </div>
+  </section>
+
+  <!-- WHAT IS ADHS -->
+  <section class="isa-what" aria-labelledby="what-h2">
+    <div class="isa-section-wide">
+      <div class="isa-grid2">
+        <div>
+          <p class="isa-label">Was ist ADHS bei Erwachsenen?</p>
+          <h2 class="isa-h2" id="what-h2">ADHS endet nicht mit der Kindheit</h2>
+          <p class="isa-lead">Etwa 2,5–4 % der Erwachsenen in der Schweiz leben mit ADHS – viele davon undiagnostiziert. Konzentrationsprobleme, innere Unruhe, Impulsivität und Vergesslichkeit sind typische Zeichen.</p>
+          <p>Mein ganzheitlicher Ansatz verbindet modernes ADHS-Coaching mit den Möglichkeiten der Traditionellen Chinesischen Medizin (TCM), um Körper und Geist zu regulieren.</p>
+        </div>
+        <div>
+          <div class="isa-stat-row">
+            <div class="isa-stat"><strong>2,5–4%</strong><span>Erwachsene mit ADHS in der CH</span></div>
+            <div class="isa-stat"><strong>60%</strong><span>bleiben bis ins Erwachsenenalter betroffen</span></div>
+            <div class="isa-stat"><strong>1:1</strong><span>individuelles Coaching</span></div>
+            <div class="isa-stat"><strong>KK</strong><span>Krankenkasse anerkannt</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYMPTOMS -->
+  <section aria-labelledby="symp-h2">
+    <div class="isa-section">
+      <p class="isa-label">Typische Anzeichen</p>
+      <h2 class="isa-h2" id="symp-h2">Erkenne ich mich wieder?</h2>
+      <p class="isa-lead">Diese Muster kennen viele Erwachsene mit ADHS aus dem Alltag:</p>
+      <div class="isa-chips" aria-label="Symptome bei ADHS Erwachsene">
+        <span class="isa-chip">🧠 Konzentrationsprobleme</span>
+        <span class="isa-chip">⚡ Innere Unruhe</span>
+        <span class="isa-chip">😤 Impulsivität</span>
+        <span class="isa-chip">📋 Vergesslichkeit</span>
+        <span class="isa-chip">⏰ Prokrastination</span>
+        <span class="isa-chip">😴 Schlafprobleme</span>
+        <span class="isa-chip">🎢 Stimmungsschwankungen</span>
+        <span class="isa-chip">🔥 Schnell überwältigt</span>
+        <span class="isa-chip">💭 Gedankenrasen</span>
+        <span class="isa-chip">🗂 Schwierigkeiten mit Organisation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS STEPS -->
+  <section class="isa-steps-bg" aria-labelledby="proc-h2">
+    <div class="isa-section-wide">
+      <p class="isa-label" style="color:var(--gold)">Mein Coaching-Prozess</p>
+      <h2 class="isa-h2" id="proc-h2" style="color:#fff">So arbeiten wir zusammen</h2>
+      <div class="isa-steps" role="list">
+        <div class="isa-step" role="listitem">
+          <div class="isa-step-num">1</div>
+          <h3>Erstgespräch</h3>
+          <p>Kostenlose 20-Min.-Standortbestimmung per Telefon oder in der Praxis</p>
+        </div>
+        <div class="isa-step" role="listitem">
+          <div class="isa-step-num">2</div>
+          <h3>Diagnose & Analyse</h3>
+          <p>Ausführliche Anamnese: Energiezustand, Trigger, TCM-Befund</p>
+        </div>
+        <div class="isa-step" role="listitem">
+          <div class="isa-step-num">3</div>
+          <h3>Individueller Plan</h3>
+          <p>Massgeschneidertes Programm: Coaching + TCM + Lebensstil-Impulse</p>
+        </div>
+        <div class="isa-step" role="listitem">
+          <div class="isa-step-num">4</div>
+          <h3>Begleitung & Reflexion</h3>
+          <p>Regelmässige 1:1-Sitzungen, Fortschritts-Checks, Anpassungen</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USP CARDS -->
+  <section aria-labelledby="usp-h2">
+    <div class="isa-section-wide">
+      <p class="isa-label">Meine Stärken</p>
+      <h2 class="isa-h2" id="usp-h2">Warum TCM-Praxis Isa?</h2>
+      <div class="isa-cards" role="list">
+        <div class="isa-card" role="listitem">
+          <div class="isa-card-icon">🏅</div>
+          <h3>Eidg. anerkannt</h3>
+          <p>Isabelle Schneebeli ist eidg. dipl. Naturheilpraktikerin – Krankenkassen-anerkannt.</p>
+        </div>
+        <div class="isa-card" role="listitem">
+          <div class="isa-card-icon">🌿</div>
+          <h3>Ganzheitlich</h3>
+          <p>TCM, Akupunktur, Ernährung und Kräuter ergänzen das Coaching ideal.</p>
+        </div>
+        <div class="isa-card" role="listitem">
+          <div class="isa-card-icon">📍</div>
+          <h3>Gut erreichbar</h3>
+          <p>Affoltern am Albis – 25 Min. ab Zürich HB mit S9. Parkplätze vorhanden.</p>
+        </div>
+        <div class="isa-card" role="listitem">
+          <div class="isa-card-icon">💚</div>
+          <h3>Kein Medikamenten-Zwang</h3>
+          <p>Ganzheitliche Alternative oder Ergänzung zur Medikation. Individuell angepasst.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <div class="isa-section">
+    <blockquote class="isa-testimonial">
+      „An der TCM-Praxis-Isa schätze ich besonders die Individualität. Die Therapie ist perfekt auf mich abgestimmt. Wertvolle Ernährungstipps und wohlschmeckende Tees tragen dazu bei, dass ich vermehrt innere Entspannung und besseren Schlaf finde."
+      <cite>— Cornelia Portmann, Affoltern am Albis</cite>
+    </blockquote>
+  </div>
+
+  <!-- FAQ -->
+  <section class="isa-what" aria-labelledby="faq-h2">
+    <div class="isa-section">
+      <p class="isa-label">Häufige Fragen</p>
+      <h2 class="isa-h2" id="faq-h2">FAQ – ADHS Coaching Zürich</h2>
+      <div class="isa-faq-list" id="faqList" role="list">
+        <div class="isa-faq-item" role="listitem">
+          <button class="isa-faq-q" aria-expanded="false">Was ist ADHS Coaching für Erwachsene?</button>
+          <div class="isa-faq-a">ADHS Coaching für Erwachsene ist ein strukturierter Begleitprozess, der Menschen mit ADHS hilft, Alltagsstrategien zu entwickeln, ihre Stärken zu nutzen und mit den Herausforderungen der Aufmerksamkeitsdefizit-Hyperaktivitätsstörung umzugehen.</div>
+        </div>
+        <div class="isa-faq-item" role="listitem">
+          <button class="isa-faq-q" aria-expanded="false">Übernimmt die Krankenkasse ADHS Coaching?</button>
+          <div class="isa-faq-a">Einige Zusatzversicherungen übernehmen Kosten für Naturheilkunde und Coaching. Als eidg. dipl. Naturheilpraktikerin ist Isabelle Schneebeli bei vielen Krankenkassen anerkannt. Fragen Sie Ihre Kasse direkt an.</div>
+        </div>
+        <div class="isa-faq-item" role="listitem">
+          <button class="isa-faq-q" aria-expanded="false">Wie unterscheidet sich der TCM-Ansatz vom klassischen ADHS Coaching?</button>
+          <div class="isa-faq-a">Der TCM-Ansatz betrachtet ADHS ganzheitlich: Neben Coaching-Techniken kommen Akupunktur, Ernährungsberatung und Kräutertherapie zum Einsatz, um das Nervensystem zu regulieren und die Selbstwahrnehmung zu stärken.</div>
+        </div>
+        <div class="isa-faq-item" role="listitem">
+          <button class="isa-faq-q" aria-expanded="false">Für wen ist das Angebot geeignet?</button>
+          <div class="isa-faq-a">Das Angebot richtet sich primär an Erwachsene ab 18 Jahren, die eine ADHS-Diagnose haben oder Verdacht auf ADHS hegen und einen ganzheitlichen, nicht rein medikamentösen Ansatz suchen.</div>
+        </div>
+        <div class="isa-faq-item" role="listitem">
+          <button class="isa-faq-q" aria-expanded="false">Wie weit ist die Praxis von Zürich entfernt?</button>
+          <div class="isa-faq-a">Die Praxis liegt an der Zürichstrasse 80 in Affoltern am Albis (8910), gut erreichbar mit S-Bahn (S9) ab Zürich HB in ca. 25 Minuten. Parkplätze vor Ort vorhanden.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITY AREA LINKS -->
+  <section aria-labelledby="city-h2">
+    <div class="isa-section">
+      <p class="isa-label">Einzugsgebiet</p>
+      <h2 class="isa-h2" id="city-h2">ADHS Coaching im Raum Zürich</h2>
+      <p>Patientinnen und Patienten kommen aus der ganzen Region Zürich zu uns:</p>
+      <div class="isa-city-grid" aria-label="Städte und Gemeinden im Einzugsgebiet">
+        <a class="isa-city-link" href="/adhs-coaching.html" aria-label="ADHS Coaching Zürich">Zürich</a>
+        <a class="isa-city-link" href="/adhs-coaching.html" aria-label="ADHS Coaching Affoltern am Albis">Affoltern am Albis</a>
+        <a class="isa-city-link" href="/adhs-coaching.html" aria-label="ADHS Coaching Bonstetten">Bonstetten</a>
+        <a class="isa-city-link" href="/adhs-coaching.html" aria-label="ADHS Coaching Mettmenstetten">Mettmenstetten</a>
+        <a class="isa-city-link" href="/adhs-coaching.html" aria-label="ADHS Coaching Hausen am Albis">Hausen am Albis</a>
+        <a class="isa-city-link" href="/adhs-coaching.html" aria-label="ADHS Coaching Aeugst am Albis">Aeugst am Albis</a>
+        <a class="isa-city-link" href="/adhs-coaching.html" aria-label="ADHS Coaching Wettswil">Wettswil</a>
+        <a class="isa-city-link" href="/adhs-coaching.html" aria-label="ADHS Coaching Stallikon">Stallikon</a>
+        <a class="isa-city-link" href="/adhs-coaching.html" aria-label="ADHS Coaching Birmensdorf">Birmensdorf</a>
+        <a class="isa-city-link" href="/adhs-coaching.html" aria-label="ADHS Coaching Dietikon">Dietikon</a>
+        <a class="isa-city-link" href="/adhs-coaching.html" aria-label="ADHS Coaching Baden">Baden</a>
+        <a class="isa-city-link" href="/adhs-coaching.html" aria-label="ADHS Coaching Zug">Zug</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING CTA -->
+  <section aria-labelledby="book-h2">
+    <div class="isa-section-wide">
+      <div class="isa-booking">
+        <h2 id="book-h2">Bereit für den ersten Schritt?</h2>
+        <p>Kontaktieren Sie mich für ein kostenloses 20-minütiges Erstgespräch – telefonisch, per WhatsApp oder E-Mail.</p>
+        <div class="isa-booking-btns">
+          <a href="https://www.tcm-praxis-isa.ch/kontakt--infos.html" class="isa-btn isa-btn-gold">Termin anfragen</a>
+          <a href="https://wa.me/41767580053" class="isa-btn isa-btn-outline" rel="noopener">💬 WhatsApp</a>
+          <a href="tel:+41767580053" class="isa-btn isa-btn-outline">☎ Anrufen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal linking block -->
+  <nav class="isa-section" aria-label="Verwandte Therapien">
+    <p class="isa-label">Weitere Therapieangebote</p>
+    <div class="isa-chips">
+      <a href="/akupunktur.html" class="isa-chip" style="text-decoration:none">Akupunktur →</a>
+      <a href="/tcm-anwendungen.html" class="isa-chip" style="text-decoration:none">Wo TCM hilft →</a>
+      <a href="/ernaumlhrungsberatung.html" class="isa-chip" style="text-decoration:none">Ernährungsberatung →</a>
+      <a href="/pflanzenheilkunde.html" class="isa-chip" style="text-decoration:none">Pflanzenheilkunde →</a>
+      <a href="/qi-gong.html" class="isa-chip" style="text-decoration:none">Qi Gong →</a>
+    </div>
+  </nav>
+
+</div>
+
+<script>
+/* FAQ Accordion */
+document.querySelectorAll('.isa-faq-q').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const item = this.closest('.isa-faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.isa-faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.isa-faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      this.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+</script>
